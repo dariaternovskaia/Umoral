@@ -1,17 +1,24 @@
+
 ---
 export const prerender = true;
 ---
 
-<html>
+<html lang="ru">
   <head>
     <title>Работы для универа | Umoral</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
       body {
         font-family: 'Georgia', serif;
-        background-color: #9a958a; /* Более тёмный тёплый фон */
+        background-color: #9a958a;
         min-height: 100vh;
         color: #2c2b29;
         padding: 5rem 2rem 3rem;
@@ -26,6 +33,7 @@ export const prerender = true;
         gap: 1rem;
         z-index: 100;
       }
+
       .nav a {
         color: #5c4d3c;
         text-decoration: none;
@@ -35,10 +43,11 @@ export const prerender = true;
         border-radius: 4px;
         transition: all 0.3s;
       }
+
       .nav a:hover {
         color: #2c2b29;
         border-color: #2c2b29;
-        background: rgba(255,255,255,0.5);
+        background: rgba(255, 255, 255, 0.5);
       }
 
       h1 {
@@ -55,9 +64,15 @@ export const prerender = true;
       .rope-container {
         position: relative;
         width: 100%;
-        height: 600px;
         max-width: 1200px;
+        min-height: 690px;
         margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        justify-items: center;
+        gap: 2rem;
+        padding-top: 176px;
       }
 
       .rope-svg {
@@ -65,16 +80,19 @@ export const prerender = true;
         top: 0;
         left: 0;
         width: 100%;
-        height: 100%;
+        height: 600px;
         z-index: 1;
         pointer-events: none;
       }
 
       .polaroid {
-        position: absolute;
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: 310px;
         background: #fff;
         padding: 15px 15px 50px 15px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         text-decoration: none;
         color: #2c2b29;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -84,13 +102,14 @@ export const prerender = true;
 
       .polaroid:hover {
         transform: scale(1.05) rotate(0deg) !important;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
         z-index: 10;
       }
 
       .polaroid img {
-        width: 280px;
-        height: 350px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
         object-fit: cover;
         display: block;
         filter: sepia(10%);
@@ -115,9 +134,9 @@ export const prerender = true;
         background: #8b5a2b;
         border-radius: 4px;
         z-index: 3;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
       }
-      
+
       .clip::after {
         content: '';
         position: absolute;
@@ -130,33 +149,59 @@ export const prerender = true;
       }
 
       .photo-1 {
-        left: 15%;
-        top: 180px;
         transform: rotate(-4deg);
       }
 
       .photo-2 {
-        right: 15%;
-        top: 220px;
+        margin-top: 38px;
         transform: rotate(3deg);
       }
 
-      @media (max-width: 768px) {
-        .rope-container { height: 800px; }
-        .polaroid {
-          position: relative;
-          left: auto !important;
-          right: auto !important;
-          top: auto !important;
-          margin: 2rem auto;
-          transform: rotate(0deg) !important;
+      .photo-3 {
+        margin-top: 72px;
+        transform: rotate(-3deg);
+      }
+
+      @media (max-width: 900px) {
+        .rope-container {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          padding-top: 1rem;
+          gap: 2rem;
         }
-        .rope-svg { display: none; }
-        .clip { display: none; }
+
+        .polaroid {
+          margin: 0;
+          transform: rotate(0deg);
+        }
+
+        .rope-svg {
+          display: none;
+        }
+
+        .clip {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 6rem 1rem 2rem;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .nav {
+          left: 1rem;
+        }
       }
     </style>
   </head>
+
   <body>
+
     <nav class="nav">
       <a href="/Umoral/content/philosophy/essays/">← Назад</a>
       <a href="/Umoral/">← На главную</a>
@@ -165,14 +210,39 @@ export const prerender = true;
     <h1>Работы для универа</h1>
 
     <div class="rope-container">
-      <svg class="rope-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
-        <path d="M0,50 C300,150 700,50 1000,150" stroke="#4a4036" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M1000,150 C1020,140 1020,160 1000,150" stroke="#4a4036" stroke-width="4" fill="none"/>
+
+      <svg
+        class="rope-svg"
+        viewBox="0 0 1000 300"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,50 C300,150 700,50 1000,150"
+          stroke="#4a4036"
+          stroke-width="4"
+          fill="none"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M1000,150 C1020,140 1020,160 1000,150"
+          stroke="#4a4036"
+          stroke-width="4"
+          fill="none"
+        />
       </svg>
 
-      <a href="/Umoral/content/philosophy/essays/university/sacred-scripture-senses/" class="polaroid photo-1">
+      <a
+        href="/Umoral/content/philosophy/essays/university/sacred-scripture-senses/"
+        class="polaroid photo-1"
+      >
         <div class="clip"></div>
-        <img src="/Umoral/essays/essay1-sunset.jpg" alt="Смыслы Священного писания" />
+
+        <img
+          src="/Umoral/essays/essay1-sunset.jpg"
+          alt="Смыслы Священного писания"
+        />
+
         <div class="caption">
           Смыслы Священного писания<br/>
           на материале «Суммы теологии»<br/>
@@ -181,15 +251,42 @@ export const prerender = true;
         </div>
       </a>
 
-      <a href="/Umoral/content/philosophy/essays/university/comte-positivist-church/" class="polaroid photo-2">
+      <a
+        href="/Umoral/content/philosophy/essays/university/comte-positivist-church/"
+        class="polaroid photo-2"
+      >
         <div class="clip"></div>
-        <img src="/Umoral/essays/essay2-cat.jpg" alt="Позитивистская церковь Конта" />
+
+        <img
+          src="/Umoral/essays/essay2-cat.jpg"
+          alt="Позитивистская церковь Конта"
+        />
+
         <div class="caption">
           Позитивистская церковь Конта<br/>
           как религия спасения<br/>
           <small>(2024)</small>
         </div>
       </a>
+
+      <a
+        href="/Umoral/content/philosophy/essays/university/biblical-myth/"
+        class="polaroid photo-3"
+      >
+        <div class="clip"></div>
+
+        <img
+          src="/Umoral/essays/essay3-museum.jpg"
+          alt="Библейский миф как мысленный эксперимент"
+        />
+
+        <div class="caption">
+          Библейский миф как мысленный эксперимент:<br/>
+          философские предпосылки XIX века<br/>
+          <small>(2026)</small>
+        </div>
+      </a>
+
     </div>
   </body>
 </html>
