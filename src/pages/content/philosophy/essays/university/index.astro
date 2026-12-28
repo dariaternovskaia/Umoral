@@ -17,7 +17,7 @@ export const prerender = true;
       }
 
       body {
-        font-family: 'Georgia', serif;
+        font-family: Georgia, serif;
         background-color: #9a958a;
         min-height: 100vh;
         color: #2c2b29;
@@ -91,7 +91,7 @@ export const prerender = true;
         width: 100%;
         max-width: 310px;
         background: #fff;
-        padding: 15px 15px 50px 15px;
+        padding: 15px 15px 50px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         text-decoration: none;
         color: #2c2b29;
@@ -177,16 +177,75 @@ export const prerender = true;
       }
 
       .video-player {
+        position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
         background: #000;
+        overflow: hidden;
       }
 
-      .video-player iframe {
+      .video-preview {
+        position: relative;
         display: block;
         width: 100%;
         height: 100%;
+        padding: 0;
         border: none;
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .video-preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.4s ease;
+      }
+
+      .video-preview:hover img {
+        transform: scale(1.03);
+      }
+
+      .video-preview::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.1);
+      }
+
+      .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: rgba(44, 43, 41, 0.8);
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        transition: background 0.3s, transform 0.3s;
+      }
+
+      .play-button::before {
+        content: '';
+        display: block;
+        width: 0;
+        height: 0;
+        margin-left: 6px;
+        border-top: 13px solid transparent;
+        border-bottom: 13px solid transparent;
+        border-left: 21px solid white;
+      }
+
+      .video-preview:hover .play-button {
+        background: rgba(92, 77, 60, 0.95);
+        transform: translate(-50%, -50%) scale(1.1);
       }
 
       .video-caption {
@@ -194,6 +253,7 @@ export const prerender = true;
         margin-top: 20px;
         font-family: 'Courier New', monospace;
         font-size: 1rem;
+        font-weight: normal;
         color: #4a4036;
         line-height: 1.6;
       }
@@ -211,10 +271,7 @@ export const prerender = true;
           transform: rotate(0deg);
         }
 
-        .rope-svg {
-          display: none;
-        }
-
+        .rope-svg,
         .clip {
           display: none;
         }
@@ -243,6 +300,11 @@ export const prerender = true;
 
         .video-caption {
           font-size: 0.85rem;
+        }
+
+        .play-button {
+          width: 60px;
+          height: 60px;
         }
       }
     </style>
@@ -280,6 +342,8 @@ export const prerender = true;
         />
       </svg>
 
+      <!-- Работа 2024 года -->
+
       <a
         href="/Umoral/content/philosophy/essays/university/comte-positivist-church/"
         class="polaroid photo-1"
@@ -297,6 +361,8 @@ export const prerender = true;
           <small>(2024)</small>
         </div>
       </a>
+
+      <!-- Работа 2025 года -->
 
       <a
         href="/Umoral/content/philosophy/essays/university/sacred-scripture-senses/"
@@ -316,6 +382,8 @@ export const prerender = true;
           <small>(2025)</small>
         </div>
       </a>
+
+      <!-- Работа 2026 года -->
 
       <a
         href="/Umoral/content/philosophy/essays/university/biblical-myth/"
@@ -337,29 +405,69 @@ export const prerender = true;
 
     </div>
 
+    <!-- Доклад на конференции «Ломоносов» -->
+
     <section class="video-section">
 
       <div class="video-card">
 
-        <div class="video-player">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/x1KSX2el5FU"
-            title="К вопросу о философии творчества. Доклад на конференции «Ломоносов»"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
+        <div class="video-player" id="video-player">
+
+          <button
+            class="video-preview"
+            id="video-preview"
+            type="button"
+            aria-label="Воспроизвести доклад"
+          >
+
+            <img
+              src="/Umoral/essays/lomonosov-preview.jpg"
+              alt="Родине — слава!"
+            />
+
+            <span class="play-button" aria-hidden="true"></span>
+
+          </button>
+
         </div>
 
         <h2 class="video-caption">
           К вопросу о философии творчества.<br/>
-          Доклад на конференции «Ломоносов»
+          Доклад на конференции «Ломоносов»<br/>
+          <small>(2026)</small>
         </h2>
 
       </div>
 
     </section>
+
+    <script>
+      const preview = document.getElementById('video-preview');
+      const player = document.getElementById('video-player');
+
+      preview?.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/x1KSX2el5FU?autoplay=1';
+
+        iframe.title =
+          'К вопросу о философии творчества. Доклад на конференции «Ломоносов» (2026)';
+
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = 'none';
+        iframe.style.display = 'block';
+
+        player?.replaceChildren(iframe);
+      });
+    </script>
 
   </body>
 </html>
